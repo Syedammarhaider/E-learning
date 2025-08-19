@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Online Learning Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        dark: '#1F2937',
+                        light: '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px) rotate(1deg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .course-card {
+            transition: all 0.3s ease;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .teacher-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .teacher-card:hover .teacher-image {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .teacher-image {
+            transition: transform 0.5s ease;
+        }
+        
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.5);
+        }
+        
+        .pricing-card.popular {
+            border-top: 4px solid #4F46E5;
+        }
+
+        /* Additional animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .hover-pulse:hover {
+            animation: pulse 1s infinite;
+        }
+
+        .button-hover {
+            transition: all 0.3s ease;
+        }
+
+        .button-hover:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .link-hover {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .link-hover::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #4F46E5;
+            transition: width 0.3s ease;
+        }
+
+        .link-hover:hover::after {
+            width: 100%;
+        }
+
+        .link-hover:hover {
+            color: #4F46E5;
+        }
+
+        .section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .icon-hover {
+            transition: transform 0.3s ease;
+        }
+
+        .icon-hover:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+        
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50 transition-all duration-300 hover:shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-graduation-cap text-primary text-2xl mr-2 icon-hover"></i>
+                        <span class="text-xl font-bold text-dark">LearnHub</span>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="#home" class="border-primary text-dark inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium link-hover">Home</a>
+                        <a href="#courses" class="border-transparent text-gray-500 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium link-hover">Courses</a>
+                        <a href="#teachers" class="border-transparent text-gray-500 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium link-hover">Teachers</a>
+                        <a href="#pricing" class="border-transparent text-gray-500 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium link-hover">Pricing</a>
+                        <a href="#about" class="border-transparent text-gray-500 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium link-hover">About</a>
+                    </div>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:items-center">
+                    <button class="bg-primary hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium button-hover">Sign In</button>
+                    <button class="ml-4 bg-secondary hover:bg-emerald-700 text-white px-4 py-2 rounded-md text-sm font-medium button-hover">Sign Up</button>
+                </div>
+                <div class="-mr-2 flex items-center sm:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary button-hover" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-button">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="sm:hidden hidden" id="mobile-menu">
+            <div class="pt-2 pb-3 space-y-1">
+                <a href="#home" class="bg-primary bg-opacity-10 border-primary text-dark block pl-3 pr-4 py-2 border-l-4 text-base font-medium link-hover">Home</a>
+                <a href="#courses" class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 block pl-3 pr-4 py-2 border-l-4 text-base font-medium link-hover">Courses</a>
+                <a href="#teachers" class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 block pl-3 pr-4 py-2 border-l-4 text-base font-medium link-hover">Teachers</a>
+                <a href="#pricing" class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 block pl-3 pr-4 py-2 border-l-4 text-base font-medium link-hover">Pricing</a>
+                <a href="#about" class="border-transparent text-gray-500 hover:bg-gray-50 hover:border-gray-300 block pl-3 pr-4 py-2 border-l-4 text-base font-medium link-hover">About</a>
+                <div class="mt-4 pl-3 pr-4">
+                    <button class="w-full bg-primary hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium mb-2 button-hover">Sign In</button>
+                    <button class="w-full bg-secondary hover:bg-emerald-700 text-white px-4 py-2 rounded-md text-sm font-medium button-hover">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div id="home" class="relative bg-white overflow-hidden section animate-fadeInUp">
+        <div class="max-w-7xl mx-auto">
+            <div class="relative z-10 pb-8 bg-white sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
+                <div class="pt-10 sm:pt-16 lg:pt-8 lg:pb-14 lg:overflow-hidden">
+                    <div class="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
+                        <div class="sm:text-center lg:text-left">
+                            <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl">
+                                <span class="block">Learn without</span>
+                                <span class="block text-primary">limits</span>
+                            </h1>
+                            <p class="mt-3 text-base text-gray-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
+                                Access 5,000+ courses from top instructors around the world. Grow your skills and advance your career with our flexible learning platform.
+                            </p>
+                            <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
+                                <div class="rounded-md shadow">
+                                    <a href="#" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-indigo-700 md:py-4 md:text-lg md:px-10 button-hover hover-pulse">Get started</a>
+                                </div>
+                                <div class="mt-3 sm:mt-0 sm:ml-3">
+                                    <a href="#" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-primary bg-indigo-100 hover:bg-indigo-200 md:py-4 md:text-lg md:px-10 button-hover hover-pulse">Browse courses</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+            <img class="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full transition-all duration-500 hover:scale-105" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Students learning">
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="bg-primary py-12 section animate-fadeInUp">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+                <div class="text-white hover-pulse">
+                    <p class="text-4xl font-extrabold">50K+</p>
+                    <p class="mt-2 text-sm font-medium text-indigo-100">Students</p>
+                </div>
+                <div class="text-white hover-pulse">
+                    <p class="text-4xl font-extrabold">5K+</p>
+                    <p class="mt-2 text-sm font-medium text-indigo-100">Courses</p>
+                </div>
+                <div class="text-white hover-pulse">
+                    <p class="text-4xl font-extrabold">200+</p>
+                    <p class="mt-2 text-sm font-medium text-indigo-100">Instructors</p>
+                </div>
+                <div class="text-white hover-pulse">
+                    <p class="text-4xl font-extrabold">98%</p>
+                    <p class="mt-2 text-sm font-medium text-indigo-100">Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Courses -->
+    <div id="courses" class="py-12 bg-white section animate-fadeInUp">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">
+                    Featured Courses
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Learn from industry experts with our most popular courses
+                </p>
+            </div>
+
+            <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Course 1 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Web Development">
+                        <div class="absolute top-2 right-2 bg-secondary text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Popular
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-primary rounded-full hover:bg-indigo-700 transition-colors">Development</span>
+                            <span class="ml-2 text-xs text-gray-500">4.9 <i class="fas fa-star text-yellow-400 icon-hover"></i> (1.2k)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Complete Web Development Bootcamp</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Learn to build modern web applications with HTML, CSS, JavaScript, React, Node.js and more.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">John Smith</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$129.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 45 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 320 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Data Science">
+                        <div class="absolute top-2 right-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            New
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-purple-500 rounded-full hover:bg-purple-600 transition-colors">Data Science</span>
+                            <span class="ml-2 text-xs text-gray-500">4.8 <i class="fas fa-star text-yellow-400 icon-hover"></i> (850)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Data Science & Machine Learning</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Master Python, TensorFlow, Pandas and more to become a professional Data Scientist.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">Sarah Johnson</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$149.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 60 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 420 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Digital Marketing">
+                        <div class="absolute top-2 right-2 bg-pink-500 text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Hot
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">Marketing</span>
+                            <span class="ml-2 text-xs text-gray-500">4.7 <i class="fas fa-star text-yellow-400 icon-hover"></i> (720)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Digital Marketing Masterclass</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Learn SEO, Social Media, PPC, Email Marketing and more to grow any business online.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/men/75.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">Michael Brown</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$99.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 35 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 280 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Business">
+                        <div class="absolute top-2 right-2 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Trending
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-blue-500 rounded-full hover:bg-blue-600 transition-colors">Business</span>
+                            <span class="ml-2 text-xs text-gray-500">4.8 <i class="fas fa-star text-yellow-400 icon-hover"></i> (650)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Business Strategy & Leadership</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Develop leadership skills and strategic thinking to grow your business and career.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">Emily Wilson</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$89.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 30 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 240 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Photography">
+                        <div class="absolute top-2 right-2 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Sale
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-red-500 rounded-full hover:bg-red-600 transition-colors">Photography</span>
+                            <span class="ml-2 text-xs text-gray-500">4.9 <i class="fas fa-star text-yellow-400 icon-hover"></i> (980)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Photography Masterclass</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            A complete guide to photography from beginner to professional with any camera.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/men/22.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">David Miller</span>
+                            </div>
+                            <div>
+                                <span class="text-sm text-gray-500 line-through mr-2">$119.99</span>
+                                <span class="text-lg font-bold text-dark">$79.99</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 40 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 310 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Mobile Development">
+                        <div class="absolute top-2 right-2 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Featured
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-green-500 rounded-full hover:bg-green-600 transition-colors">Mobile</span>
+                            <span class="ml-2 text-xs text-gray-500">4.7 <i class="fas fa-star text-yellow-400 icon-hover"></i> (540)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Flutter & Dart Development</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Build beautiful native apps for iOS and Android with a single codebase using Flutter.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/women/32.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">Jessica Lee</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$109.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 50 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 380 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Course 7 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="AI">
+                        <div class="absolute top-2 right-2 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Advanced
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-orange-500 rounded-full hover:bg-orange-600 transition-colors">AI</span>
+                            <span class="ml-2 text-xs text-gray-500">4.9 <i class="fas fa-star text-yellow-400 icon-hover"></i> (1.5k)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Artificial Intelligence Fundamentals</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Explore the basics of AI, machine learning, and neural networks.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">Alex Thompson</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$159.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 55 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 400 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Course 8 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Graphic Design">
+                        <div class="absolute top-2 right-2 bg-purple-500 text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Creative
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-purple-500 rounded-full hover:bg-purple-600 transition-colors">Design</span>
+                            <span class="ml-2 text-xs text-gray-500">4.8 <i class="fas fa-star text-yellow-400 icon-hover"></i> (900)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Graphic Design Essentials</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Learn Adobe Photoshop, Illustrator, and InDesign for professional design work.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/women/55.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">Laura Davis</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$119.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 40 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 300 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Course 9 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Finance">
+                        <div class="absolute top-2 right-2 bg-teal-500 text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Finance
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-teal-500 rounded-full hover:bg-teal-600 transition-colors">Finance</span>
+                            <span class="ml-2 text-xs text-gray-500">4.7 <i class="fas fa-star text-yellow-400 icon-hover"></i> (750)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Personal Finance Mastery</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Learn budgeting, investing, and financial planning for a secure future.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/men/65.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">Robert Taylor</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$79.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 25 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 200 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+               
+
+                <!-- Additional Course 11 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cooking">
+                        <div class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Lifestyle
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-red-500 rounded-full hover:bg-red-600 transition-colors">Cooking</span>
+                            <span class="ml-2 text-xs text-gray-500">4.8 <i class="fas fa-star text-yellow-400 icon-hover"></i> (800)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Master Chef Cooking Course</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Learn professional cooking techniques and recipes from world-class chefs.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/men/85.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">Gordon Ramsay</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$99.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 35 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 250 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Course 12 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cybersecurity">
+                        <div class="absolute top-2 right-2 bg-gray-500 text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Security
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-gray-500 rounded-full hover:bg-gray-600 transition-colors">Cybersecurity</span>
+                            <span class="ml-2 text-xs text-gray-500">4.9 <i class="fas fa-star text-yellow-400 icon-hover"></i> (1.1k)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Cybersecurity Fundamentals</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Protect yourself and your organization from digital threats.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/women/85.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">Anna White</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$139.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 45 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 350 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Course 13 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Music">
+                        <div class="absolute top-2 right-2 bg-pink-500 text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Art
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-pink-500 rounded-full hover:bg-pink-600 transition-colors">Music</span>
+                            <span class="ml-2 text-xs text-gray-500">4.7 <i class="fas fa-star text-yellow-400 icon-hover"></i> (700)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Guitar for Beginners</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Learn to play guitar from scratch with easy-to-follow lessons.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/men/95.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">James Brown</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$59.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 20 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 150 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+       
+                <!-- Additional Course 15 -->
+                <div class="course-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-100">
+                    <div class="relative">
+                        <img class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110" src="https://images.unsplash.com/photo-1484417894907-623942c8ee29?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Blockchain">
+                        <div class="absolute top-2 right-2 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full hover-pulse">
+                            Tech
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <span class="inline-block px-2 py-1 text-xs font-semibold text-white bg-blue-500 rounded-full hover:bg-blue-600 transition-colors">Blockchain</span>
+                            <span class="ml-2 text-xs text-gray-500">4.9 <i class="fas fa-star text-yellow-400 icon-hover"></i> (1.0k)</span>
+                        </div>
+                        <h3 class="mt-2 text-xl font-semibold text-dark">Blockchain and Cryptocurrency</h3>
+                        <p class="mt-2 text-gray-600 text-sm">
+                            Understand blockchain technology and cryptocurrency investments.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img class="w-8 h-8 rounded-full object-cover transition-transform duration-300 hover:rotate-12" src="https://randomuser.me/api/portraits/men/35.jpg" alt="Instructor">
+                                <span class="ml-2 text-sm text-gray-600 link-hover">Chris Evans</span>
+                            </div>
+                            <span class="text-lg font-bold text-dark">$129.99</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="text-sm text-gray-500"><i class="far fa-clock mr-1 icon-hover"></i> 40 hours</span>
+                            <span class="text-sm text-gray-500"><i class="far fa-play-circle mr-1 icon-hover"></i> 300 lectures</span>
+                        </div>
+                    </div>
+                </div>
+
+          
+
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-primary hover:bg-indigo-700 button-hover hover-pulse">
+                    View All Courses
+                    <i class="fas fa-arrow-right ml-2 icon-hover"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Paths -->
+    <div class="py-12 bg-gray-50 section animate-fadeInUp">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">
+                    Learning Paths
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Structured paths to help you achieve your career goals
+                </p>
+            </div>
+
+            <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Path 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 course-card">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center w-16 h-16 bg-indigo-100 rounded-full hover-pulse">
+                            <i class="fas fa-laptop-code text-primary text-2xl icon-hover"></i>
+                        </div>
+                        <h3 class="mt-4 text-xl font-semibold text-dark">Frontend Developer</h3>
+                        <p class="mt-2 text-gray-600">
+                            Master HTML, CSS, JavaScript and modern frameworks to build beautiful, responsive websites.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>HTML & CSS Fundamentals</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>JavaScript Deep Dive</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>React.js Mastery</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Advanced CSS & Animations</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <a href="#" class="text-primary font-medium link-hover">Explore Path <i class="fas fa-arrow-right ml-1 icon-hover"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Path 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 course-card">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center w-16 h-16 bg-green-100 rounded-full hover-pulse">
+                            <i class="fas fa-database text-secondary text-2xl icon-hover"></i>
+                        </div>
+                        <h3 class="mt-4 text-xl font-semibold text-dark">Data Scientist</h3>
+                        <p class="mt-2 text-gray-600">
+                            Learn Python, statistics, machine learning and data visualization to analyze complex data.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Python for Data Science</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Statistics & Probability</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Machine Learning Algorithms</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Data Visualization</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <a href="#" class="text-primary font-medium link-hover">Explore Path <i class="fas fa-arrow-right ml-1 icon-hover"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Path 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 course-card">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full hover-pulse">
+                            <i class="fas fa-mobile-alt text-blue-500 text-2xl icon-hover"></i>
+                        </div>
+                        <h3 class="mt-4 text-xl font-semibold text-dark">Mobile Developer</h3>
+                        <p class="mt-2 text-gray-600">
+                            Build native iOS and Android apps with Swift, Kotlin or cross-platform with Flutter.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Swift for iOS Development</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Kotlin for Android</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Flutter Cross-Platform</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>App Store Deployment</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <a href="#" class="text-primary font-medium link-hover">Explore Path <i class="fas fa-arrow-right ml-1 icon-hover"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Path 4 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 course-card">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center w-16 h-16 bg-purple-100 rounded-full hover-pulse">
+                            <i class="fas fa-paint-brush text-purple-500 text-2xl icon-hover"></i>
+                        </div>
+                        <h3 class="mt-4 text-xl font-semibold text-dark">Graphic Designer</h3>
+                        <p class="mt-2 text-gray-600">
+                            Master Adobe tools and design principles for professional graphics.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Photoshop Basics</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Illustrator Advanced</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>UI/UX Design</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Portfolio Building</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <a href="#" class="text-primary font-medium link-hover">Explore Path <i class="fas fa-arrow-right ml-1 icon-hover"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Path 5 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 course-card">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center w-16 h-16 bg-red-100 rounded-full hover-pulse">
+                            <i class="fas fa-chart-line text-red-500 text-2xl icon-hover"></i>
+                        </div>
+                        <h3 class="mt-4 text-xl font-semibold text-dark">Digital Marketer</h3>
+                        <p class="mt-2 text-gray-600">
+                            Learn SEO, content marketing, and social media strategies.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>SEO Fundamentals</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Social Media Marketing</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Content Creation</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Analytics & Reporting</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <a href="#" class="text-primary font-medium link-hover">Explore Path <i class="fas fa-arrow-right ml-1 icon-hover"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Path 6 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 course-card">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center w-16 h-16 bg-yellow-100 rounded-full hover-pulse">
+                            <i class="fas fa-briefcase text-yellow-500 text-2xl icon-hover"></i>
+                        </div>
+                        <h3 class="mt-4 text-xl font-semibold text-dark">Business Entrepreneur</h3>
+                        <p class="mt-2 text-gray-600">
+                            Start and grow your own business with practical advice.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Business Planning</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Funding Strategies</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Marketing for Startups</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Scaling Your Business</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <a href="#" class="text-primary font-medium link-hover">Explore Path <i class="fas fa-arrow-right ml-1 icon-hover"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Path 7 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 course-card">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center w-16 h-16 bg-orange-100 rounded-full hover-pulse">
+                            <i class="fas fa-code text-orange-500 text-2xl icon-hover"></i>
+                        </div>
+                        <h3 class="mt-4 text-xl font-semibold text-dark">Backend Developer</h3>
+                        <p class="mt-2 text-gray-600">
+                            Build robust server-side applications with Node.js, Express, and databases.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Node.js Basics</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Express Framework</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>MongoDB Integration</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>API Development</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <a href="#" class="text-primary font-medium link-hover">Explore Path <i class="fas fa-arrow-right ml-1 icon-hover"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Path 8 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 course-card">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center w-16 h-16 bg-teal-100 rounded-full hover-pulse">
+                            <i class="fas fa-cloud text-teal-500 text-2xl icon-hover"></i>
+                        </div>
+                        <h3 class="mt-4 text-xl font-semibold text-dark">Cloud Computing Specialist</h3>
+                        <p class="mt-2 text-gray-600">
+                            Master AWS, Azure, and Google Cloud for modern infrastructure.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>AWS Fundamentals</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Azure Services</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Google Cloud Platform</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Cloud Security</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <a href="#" class="text-primary font-medium link-hover">Explore Path <i class="fas fa-arrow-right ml-1 icon-hover"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Path 9 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 course-card">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center w-16 h-16 bg-pink-100 rounded-full hover-pulse">
+                            <i class="fas fa-users text-pink-500 text-2xl icon-hover"></i>
+                        </div>
+                        <h3 class="mt-4 text-xl font-semibold text-dark">Human Resources Professional</h3>
+                        <p class="mt-2 text-gray-600">
+                            Learn HR management, recruitment, and employee development.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>HR Basics</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Recruitment Strategies</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Employee Engagement</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Performance Management</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <a href="#" class="text-primary font-medium link-hover">Explore Path <i class="fas fa-arrow-right ml-1 icon-hover"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Path 10 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-100 course-card">
+                    <div class="p-6">
+                        <div class="flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full hover-pulse">
+                            <i class="fas fa-robot text-gray-500 text-2xl icon-hover"></i>
+                        </div>
+                        <h3 class="mt-4 text-xl font-semibold text-dark">Robotics Engineer</h3>
+                        <p class="mt-2 text-gray-600">
+                            Build and program robots with Arduino and Raspberry Pi.
+                        </p>
+                        <div class="mt-4">
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Arduino Basics</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Raspberry Pi Projects</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500 mb-1">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>Robotics Programming</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-check-circle text-green-500 mr-2 icon-hover"></i>
+                                <span>AI in Robotics</span>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <a href="#" class="text-primary font-medium link-hover">Explore Path <i class="fas fa-arrow-right ml-1 icon-hover"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructors Section -->
+    <div id="teachers" class="py-12 bg-white section animate-fadeInUp">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">
+                    Meet Our Instructors
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Learn from industry experts with real-world experience
+                </p>
+            </div>
+
+            <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+                <!-- Instructor 1 -->
+                <div class="teacher-card bg-white rounded-lg shadow-md overflow-hidden text-center p-6 border border-gray-100">
+                    <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
+                        <img class="teacher-image w-full h-full object-cover" src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Smith">
+                    </div>
+                    <h3 class="mt-4 text-xl font-semibold text-dark">John Smith</h3>
+                    <p class="text-secondary font-medium">Web Development Expert</p>
+                    <p class="mt-2 text-gray-600 text-sm">
+                        10+ years experience building web applications for Fortune 500 companies.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#" class="inline-flex items-center text-sm text-primary font-medium link-hover">
+                            View Courses <i class="fas fa-arrow-right ml-1 icon-hover"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Instructor 2 -->
+                <div class="teacher-card bg-white rounded-lg shadow-md overflow-hidden text-center p-6 border border-gray-100">
+                    <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
+                        <img class="teacher-image w-full h-full object-cover" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson">
+                    </div>
+                    <h3 class="mt-4 text-xl font-semibold text-dark">Sarah Johnson</h3>
+                    <p class="text-secondary font-medium">Data Science Lead</p>
+                    <p class="mt-2 text-gray-600 text-sm">
+                        Former Google Data Scientist with expertise in machine learning and AI.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#" class="inline-flex items-center text-sm text-primary font-medium link-hover">
+                            View Courses <i class="fas fa-arrow-right ml-1 icon-hover"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Instructor 3 -->
+                <div class="teacher-card bg-white rounded-lg shadow-md overflow-hidden text-center p-6 border border-gray-100">
+                    <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
+                        <img class="teacher-image w-full h-full object-cover" src="https://randomuser.me/api/portraits/men/75.jpg" alt="Michael Brown">
+                    </div>
+                    <h3 class="mt-4 text-xl font-semibold text-dark">Michael Brown</h3>
+                    <p class="text-secondary font-medium">Digital Marketing Guru</p>
+                    <p class="mt-2 text-gray-600 text-sm">
+                        Helped 100+ businesses grow their online presence and revenue.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#" class="inline-flex items-center text-sm text-primary font-medium link-hover">
+                            View Courses <i class="fas fa-arrow-right ml-1 icon-hover"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Instructor 4 -->
+                <div class="teacher-card bg-white rounded-lg shadow-md overflow-hidden text-center p-6 border border-gray-100">
+                    <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
+                        <img class="teacher-image w-full h-full object-cover" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Wilson">
+                    </div>
+                    <h3 class="mt-4 text-xl font-semibold text-dark">Emily Wilson</h3>
+                    <p class="text-secondary font-medium">Business Strategist</p>
+                    <p class="mt-2 text-gray-600 text-sm">
+                        Former McKinsey consultant with expertise in business growth strategies.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#" class="inline-flex items-center text-sm text-primary font-medium link-hover">
+                            View Courses <i class="fas fa-arrow-right ml-1 icon-hover"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Additional Instructor 5 -->
+                <div class="teacher-card bg-white rounded-lg shadow-md overflow-hidden text-center p-6 border border-gray-100">
+                    <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
+                        <img class="teacher-image w-full h-full object-cover" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Alex Thompson">
+                    </div>
+                    <h3 class="mt-4 text-xl font-semibold text-dark">Alex Thompson</h3>
+                    <p class="text-secondary font-medium">AI Specialist</p>
+                    <p class="mt-2 text-gray-600 text-sm">
+                        AI researcher with publications in top journals.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#" class="inline-flex items-center text-sm text-primary font-medium link-hover">
+                            View Courses <i class="fas fa-arrow-right ml-1 icon-hover"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Additional Instructor 6 -->
+                <div class="teacher-card bg-white rounded-lg shadow-md overflow-hidden text-center p-6 border border-gray-100">
+                    <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
+                        <img class="teacher-image w-full h-full object-cover" src="https://randomuser.me/api/portraits/women/55.jpg" alt="Laura Davis">
+                    </div>
+                    <h3 class="mt-4 text-xl font-semibold text-dark">Laura Davis</h3>
+                    <p class="text-secondary font-medium">Design Expert</p>
+                    <p class="mt-2 text-gray-600 text-sm">
+                        Award-winning graphic designer with 15 years experience.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#" class="inline-flex items-center text-sm text-primary font-medium link-hover">
+                            View Courses <i class="fas fa-arrow-right ml-1 icon-hover"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Additional Instructor 7 -->
+                <div class="teacher-card bg-white rounded-lg shadow-md overflow-hidden text-center p-6 border border-gray-100">
+                    <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
+                        <img class="teacher-image w-full h-full object-cover" src="https://randomuser.me/api/portraits/men/65.jpg" alt="Robert Taylor">
+                    </div>
+                    <h3 class="mt-4 text-xl font-semibold text-dark">Robert Taylor</h3>
+                    <p class="text-secondary font-medium">Finance Advisor</p>
+                    <p class="mt-2 text-gray-600 text-sm">
+                        Certified financial planner with 20 years in the industry.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#" class="inline-flex items-center text-sm text-primary font-medium link-hover">
+                            View Courses <i class="fas fa-arrow-right ml-1 icon-hover"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Additional Instructor 8 -->
+                <div class="teacher-card bg-white rounded-lg shadow-md overflow-hidden text-center p-6 border border-gray-100">
+                    <div class="relative w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
+                        <img class="teacher-image w-full h-full object-cover" src="https://randomuser.me/api/portraits/women/75.jpg" alt="Maria Garcia">
+                    </div>
+                    <h3 class="mt-4 text-xl font-semibold text-dark">Maria Garcia</h3>
+                    <p class="text-secondary font-medium">Language Teacher</p>
+                    <p class="mt-2 text-gray-600 text-sm">
+                        Native Spanish speaker with teaching experience in multiple countries.
+                    </p>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 icon-hover">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#" class="inline-flex items-center text-sm text-primary font-medium link-hover">
+                            View Courses <i class="fas fa-arrow-right ml-1 icon-hover"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-primary hover:bg-indigo-700 button-hover hover-pulse">
+                    Meet All Instructors
+                    <i class="fas fa-arrow-right ml-2 icon-hover"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <div id="pricing" class="py-12 bg-gray-50 section animate-fadeInUp">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">
+                    Simple, Transparent Pricing
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Choose the plan that works best for your learning journey
+                </p>
+            </div>
+
+            <div class="mt-10 max-w-4xl mx-auto grid gap-8 md:grid-cols-3">
+                <!-- Basic Plan -->
+                <div class="pricing-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-200">
+                    <div class="p-6">
+                        <h3 class="text-lg font-medium text-gray-900">Basic</h3>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-dark">
+                            $19<span class="ml-1 text-xl font-medium text-gray-500">/month</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">Perfect for casual learners</p>
+                        <div class="mt-6">
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Access to 100+ courses</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Learn at your own pace</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Downloadable resources</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-times text-gray-400 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-500">Certificate of completion</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-times text-gray-400 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-500">Premium support</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-8">
+                            <button class="w-full flex items-center justify-center px-4 py-2 border border-transparent text-base font-medium rounded-md text-primary bg-indigo-100 hover:bg-indigo-200 md:py-3 md:text-lg md:px-6 button-hover hover-pulse">
+                                Get Started
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pro Plan (Popular) -->
+                <div class="pricing-card bg-white rounded-lg shadow-lg overflow-hidden border-2 border-primary relative popular">
+                    <div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 rounded-bl-lg hover-pulse">
+                        Most Popular
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-medium text-gray-900">Pro</h3>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-dark">
+                            $49<span class="ml-1 text-xl font-medium text-gray-500">/month</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">For serious learners</p>
+                        <div class="mt-6">
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Access to all 5,000+ courses</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Downloadable resources</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Certificate of completion</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Priority support</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Exclusive webinars</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-8">
+                            <button class="w-full flex items-center justify-center px-4 py-2 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-indigo-700 md:py-3 md:text-lg md:px-6 button-hover hover-pulse">
+                                Get Started
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Plan -->
+                <div class="pricing-card bg-white rounded-lg shadow-md overflow-hidden border border-gray-200">
+                    <div class="p-6">
+                        <h3 class="text-lg font-medium text-gray-900">Team</h3>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-dark">
+                            $99<span class="ml-1 text-xl font-medium text-gray-500">/month</span>
+                        </div>
+                        <p class="mt-2 text-gray-600">For teams and organizations</p>
+                        <div class="mt-6">
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Everything in Pro</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Up to 5 team members</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Team progress dashboard</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Dedicated account manager</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2 icon-hover"></i>
+                                    <span class="text-gray-700">Custom learning paths</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-8">
+                            <button class="w-full flex items-center justify-center px-4 py-2 border border-transparent text-base font-medium rounded-md text-primary bg-indigo-100 hover:bg-indigo-200 md:py-3 md:text-lg md:px-6 button-hover hover-pulse">
+                                Get Started
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <p class="text-gray-500">Need a custom plan? <a href="#" class="text-primary font-medium link-hover">Contact us</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="py-12 bg-white section animate-fadeInUp">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">
+                    What Our Students Say
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Join thousands of satisfied learners who transformed their careers
+                </p>
+            </div>
+
+            <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full transition-transform duration-300 hover:scale-110" src="https://randomuser.me/api/portraits/women/32.jpg" alt="Lisa Johnson">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-dark">Lisa Johnson</h4>
+                            <p class="text-secondary">Web Developer</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-600">
+                            "The web development course completely changed my career. I went from knowing nothing to landing my first developer job in 6 months. The instructors are amazing!"
+                        </p>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <div class="flex items-center text-yellow-400">
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                        </div>
+                        <span class="ml-2 text-sm text-gray-500">2 months ago</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full transition-transform duration-300 hover:scale-110" src="https://randomuser.me/api/portraits/men/54.jpg" alt="Michael Chen">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-dark">Michael Chen</h4>
+                            <p class="text-secondary">Data Scientist</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-600">
+                            "The data science path gave me all the skills I needed to transition from finance to tech. The projects were real-world relevant and helped me build a strong portfolio."
+                        </p>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <div class="flex items-center text-yellow-400">
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                        </div>
+                        <span class="ml-2 text-sm text-gray-500">3 months ago</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full transition-transform duration-300 hover:scale-110" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sarah Williams">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-dark">Sarah Williams</h4>
+                            <p class="text-secondary">Marketing Manager</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-600">
+                            "The digital marketing courses helped me grow our company's online presence by 300% in just 4 months. The practical strategies are worth every penny!"
+                        </p>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <div class="flex items-center text-yellow-400">
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star-half-alt icon-hover"></i>
+                        </div>
+                        <span class="ml-2 text-sm text-gray-500">1 month ago</span>
+                    </div>
+                </div>
+
+                <!-- Additional Testimonial 4 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full transition-transform duration-300 hover:scale-110" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Alex Thompson">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-dark">Alex Thompson</h4>
+                            <p class="text-secondary">AI Engineer</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-600">
+                            "The AI courses provided deep insights into machine learning. Highly recommended for anyone looking to enter the field."
+                        </p>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <div class="flex items-center text-yellow-400">
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                        </div>
+                        <span class="ml-2 text-sm text-gray-500">4 months ago</span>
+                    </div>
+                </div>
+
+                <!-- Additional Testimonial 5 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full transition-transform duration-300 hover:scale-110" src="https://randomuser.me/api/portraits/women/55.jpg" alt="Laura Davis">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-dark">Laura Davis</h4>
+                            <p class="text-secondary">Designer</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-600">
+                            "Graphic design path was comprehensive and helped me build a professional portfolio."
+                        </p>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <div class="flex items-center text-yellow-400">
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star-half-alt icon-hover"></i>
+                        </div>
+                        <span class="ml-2 text-sm text-gray-500">2 months ago</span>
+                    </div>
+                </div>
+
+                <!-- Additional Testimonial 6 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full transition-transform duration-300 hover:scale-110" src="https://randomuser.me/api/portraits/men/65.jpg" alt="Robert Taylor">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-dark">Robert Taylor</h4>
+                            <p class="text-secondary">Investor</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-600">
+                            "Personal finance course transformed how I manage my money. Great value!"
+                        </p>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <div class="flex items-center text-yellow-400">
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                        </div>
+                        <span class="ml-2 text-sm text-gray-500">1 month ago</span>
+                    </div>
+                </div>
+
+                <!-- Additional Testimonial 7 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full transition-transform duration-300 hover:scale-110" src="https://randomuser.me/api/portraits/women/75.jpg" alt="Maria Garcia">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-dark">Maria Garcia</h4>
+                            <p class="text-secondary">Language Learner</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-600">
+                            "Spanish course was engaging and effective. I can now converse confidently."
+                        </p>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <div class="flex items-center text-yellow-400">
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                        </div>
+                        <span class="ml-2 text-sm text-gray-500">3 months ago</span>
+                    </div>
+                </div>
+
+                <!-- Additional Testimonial 8 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full transition-transform duration-300 hover:scale-110" src="https://randomuser.me/api/portraits/men/85.jpg" alt="Gordon Ramsay">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-dark">Gordon Ramsay</h4>
+                            <p class="text-secondary">Chef</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-600">
+                            "Cooking course was fantastic! Learned new techniques that elevated my skills."
+                        </p>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <div class="flex items-center text-yellow-400">
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star-half-alt icon-hover"></i>
+                        </div>
+                        <span class="ml-2 text-sm text-gray-500">2 months ago</span>
+                    </div>
+                </div>
+
+                <!-- Additional Testimonial 9 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full transition-transform duration-300 hover:scale-110" src="https://randomuser.me/api/portraits/women/85.jpg" alt="Anna White">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-dark">Anna White</h4>
+                            <p class="text-secondary">Security Analyst</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-600">
+                            "Cybersecurity training was thorough and up-to-date with current threats."
+                        </p>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <div class="flex items-center text-yellow-400">
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                        </div>
+                        <span class="ml-2 text-sm text-gray-500">1 month ago</span>
+                    </div>
+                </div>
+
+                <!-- Additional Testimonial 10 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <img class="h-12 w-12 rounded-full transition-transform duration-300 hover:scale-110" src="https://randomuser.me/api/portraits/men/95.jpg" alt="James Brown">
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-dark">James Brown</h4>
+                            <p class="text-secondary">Musician</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-600">
+                            "Guitar lessons were excellent for beginners like me. Highly recommend!"
+                        </p>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <div class="flex items-center text-yellow-400">
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                            <i class="fas fa-star icon-hover"></i>
+                        </div>
+                        <span class="ml-2 text-sm text-gray-500">4 months ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="py-12 bg-gray-50 section animate-fadeInUp">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">
+                    Frequently Asked Questions
+                </h2>
+                <p class="mt-4 text-xl text-gray-500">
+                    Everything you need to know about LearnHub
+                </p>
+            </div>
+
+            <div class="mt-12 space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 course-card">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left transition-colors hover:bg-gray-50">
+                        <h3 class="text-lg font-medium text-dark">How do I access my courses after purchasing?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300 icon-hover"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Once you've purchased a course or subscription, you'll receive immediate access to all the content. Simply log in to your LearnHub account and navigate to "My Courses" where you'll find all your enrolled courses. You can start learning right away!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 course-card">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left transition-colors hover:bg-gray-50">
+                        <h3 class="text-lg font-medium text-dark">Can I download courses for offline viewing?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300 icon-hover"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Yes! Most of our courses include downloadable resources, and our mobile app allows you to download videos for offline viewing. This feature is available for all Pro and Team plan subscribers. Basic plan users can access streaming only.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 course-card">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left transition-colors hover:bg-gray-50">
+                        <h3 class="text-lg font-medium text-dark">Do you offer certificates for completed courses?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300 icon-hover"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Absolutely! All Pro and Team plan members receive verifiable certificates upon completing courses. These certificates can be shared on LinkedIn and added to your resume. Basic plan users can upgrade at any time to unlock this feature.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 course-card">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left transition-colors hover:bg-gray-50">
+                        <h3 class="text-lg font-medium text-dark">What if I'm not satisfied with a course?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300 icon-hover"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            We offer a 30-day money-back guarantee on all courses and subscriptions. If you're not completely satisfied with your purchase, simply contact our support team within 30 days for a full refund, no questions asked.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 course-card">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left transition-colors hover:bg-gray-50">
+                        <h3 class="text-lg font-medium text-dark">How often are new courses added to the platform?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300 icon-hover"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            We add new courses weekly across all categories. Our team works with industry experts to ensure we're always offering the most up-to-date and relevant content. You'll receive notifications when new courses in your areas of interest are released.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Additional FAQ Item 6 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 course-card">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left transition-colors hover:bg-gray-50">
+                        <h3 class="text-lg font-medium text-dark">Can I switch plans anytime?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300 icon-hover"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Yes, you can upgrade or downgrade your plan at any time. Changes take effect at the end of your current billing cycle.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Additional FAQ Item 7 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 course-card">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left transition-colors hover:bg-gray-50">
+                        <h3 class="text-lg font-medium text-dark">Is there a mobile app?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300 icon-hover"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Yes, our mobile app is available for iOS and Android, allowing you to learn on the go with offline access.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Additional FAQ Item 8 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 course-card">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left transition-colors hover:bg-gray-50">
+                        <h3 class="text-lg font-medium text-dark">What payment methods do you accept?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300 icon-hover"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            We accept major credit cards, PayPal, and Apple Pay for seamless transactions.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Additional FAQ Item 9 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 course-card">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left transition-colors hover:bg-gray-50">
+                        <h3 class="text-lg font-medium text-dark">Are courses live or pre-recorded?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300 icon-hover"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Most courses are pre-recorded for flexible learning, but we offer live webinars for Pro members.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Additional FAQ Item 10 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 course-card">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left transition-colors hover:bg-gray-50">
+                        <h3 class="text-lg font-medium text-dark">How can I contact support?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300 icon-hover"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">
+                            Our support team is available 24/7 via email, chat, or phone for any queries.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <p class="text-gray-600">Still have questions? <a href="#" class="text-primary font-medium link-hover">Contact our support team</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section (New) -->
+    <div id="about" class="py-12 bg-white section animate-fadeInUp">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight text-dark sm:text-4xl">
+                    About LearnHub
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Discover our story and mission to empower learners worldwide
+                </p>
+            </div>
+
+            <div class="mt-10 grid gap-8 md:grid-cols-2">
+                <div class="bg-gray-50 rounded-lg p-8 shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-2xl font-bold text-dark mb-4">Our Mission</h3>
+                    <p class="text-gray-600">
+                        At LearnHub, we believe education should be accessible to everyone. Our mission is to provide high-quality, affordable online learning experiences that help people achieve their personal and professional goals.
+                    </p>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-8 shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-2xl font-bold text-dark mb-4">Our Story</h3>
+                    <p class="text-gray-600">
+                        Founded in 2015, LearnHub started as a small platform with a handful of courses. Today, we're proud to serve over 50,000 students worldwide with thousands of courses across various categories.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-primary hover:bg-indigo-700 button-hover hover-pulse">
+                    Learn More About Us
+                    <i class="fas fa-arrow-right ml-2 icon-hover"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-primary section animate-fadeInUp">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8 lg:flex lg:items-center lg:justify-between">
+            <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                <span class="block">Ready to start learning?</span>
+                <span class="block text-indigo-200">Join thousands of students today.</span>
+            </h2>
+            <div class="mt-8 flex lg:mt-0 lg:flex-shrink-0">
+                <div class="inline-flex rounded-md shadow">
+                    <a href="#" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-primary bg-white hover:bg-indigo-50 button-hover hover-pulse">
+                        Get started
+                    </a>
+                </div>
+                <div class="ml-3 inline-flex rounded-md shadow">
+                    <a href="#" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 bg-opacity-60 hover:bg-opacity-70 button-hover hover-pulse">
+                        Live demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8">
+            <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">LearnHub</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li>
+                            <a href="#about" class="text-base text-gray-300 link-hover">About Us</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">Careers</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">Blog</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">Press</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Products</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li>
+                            <a href="#courses" class="text-base text-gray-300 link-hover">Courses</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">Features</a>
+                        </li>
+                        <li>
+                            <a href="#pricing" class="text-base text-gray-300 link-hover">Pricing</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">Mobile App</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Support</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">Help Center</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">Community</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">Contact Us</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">System Status</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Legal</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">Privacy Policy</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">Terms of Service</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">Cookie Policy</a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-base text-gray-300 link-hover">GDPR</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between">
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 icon-hover">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 icon-hover">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 icon-hover">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 icon-hover">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 icon-hover">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+                <p class="mt-4 md:mt-0 text-base text-gray-400">
+                    &copy; 2023 LearnHub. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            
+            if (isOpen) {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            }
+        });
+        
+        // FAQ accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const toggle = item.querySelector('.faq-toggle');
+            
+            toggle.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.classList.remove('fa-times');
+                        menuIcon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+        
+        // Animate sections on scroll
+        const sections = document.querySelectorAll('.section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
